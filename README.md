@@ -22,7 +22,7 @@ See [GUIDE.md](GUIDE.md)
 | [Lenovo Flex 5G 14Q8CX05 (82AK)](https://github.com/tordona/woa-device-drivers/tree/main/Lenovo/82AK) | [⬇️](https://github.com/tordona/woa-device-drivers/releases/tag/lenovo-flex-5g-drivers) | x | x |
 | Aspire 1 Laptop - A114-61 (S3US) | x | x | x |
 | HP 14-ed0010nr | x | x | x |
-| ASUS NovaGo TP370QL | [⬇️](https://github.com/jakibaki/novago-driver-dumpx) | x | x |
+| ASUS NovaGo TP370QL | [⬇️](https://github.com/jakibaki/novago-driver-dump) | x | x |
 | Gateway GWTC11 | x | x | x |
 | Gateway GWTN133 | x | x | x |
 | TCL Book 14 GO (9080G2) | [⬇️](https://support-downloads.tcl.com/file/TCTDocument/Software/01BTMKY5Z6POP7HP3TIBGILGVX57P7MWEX/B220G1_QL328_Driverpackage_20221216.zip) | x | x |
