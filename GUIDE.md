@@ -35,6 +35,17 @@ Open a **Command Prompt as Administrator** and mount the image to a temporary fo
 dism /Mount-Wim /WimFile:C:\TempWim\install.wim /Index:1 /MountDir:C:\TempMount
 ```
 
+> **Note — Also patching `boot.wim`? Use `/Index:2`:**
+> If you need drivers (keyboard, trackpad, storage) to work **during the Windows Setup wizard**, repeat Steps 4–7 for `U:\sources\boot.wim` using `/Index:2` instead of `/Index:1`:
+>
+> | | Index 1 (`Microsoft Windows PE`) | Index 2 (`Microsoft Windows Setup`) |
+> | :--- | :--- | :--- |
+> | **Purpose & Boot** | Bare-bones `cmd.exe` recovery/scripting environment (WinRE, custom PXE/WDS). | Interactive `setup.exe` GUI wizard (standard installation USB/ISO). |
+> | **When to Inject** | Custom WinPE recovery or automated deployment media. | Fixing missing input/storage drivers during a normal Windows install. |
+>
+> - **Target Index 2:** Injecting into Index 1 alone leaves the Setup wizard without your drivers.
+> - **Don't skip `install.wim`:** `boot.wim` drivers only live in RAM during Setup. After the first reboot, Windows loads from `install.wim`—so inject the same ARM64 input/chipset drivers into your target OS index in `install.wim` as well, or they will stop working on first boot.
+
 ### 6. Inject Drivers
 
 Inject the drivers from your local folder. The `/Recurse` flag ensures all sub-folders are scanned: 
